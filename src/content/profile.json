@@ -37,7 +37,7 @@
       "label": { "en": "bilingual products with full RTL support", "ar": "منتجات ثنائية اللغة بدعم كامل للاتجاه من اليمين لليسار" }
     }
   ],
-  "cv": { "en": null, "ar": null, "updated": null },
+  "cv": { "en": "cv/muhammad-saeed-cv-en.pdf", "ar": null, "updated": "2026-10-05" },
   "photo": null,
   "availability": {
     "en": "Open to full-stack .NET and Angular roles.",

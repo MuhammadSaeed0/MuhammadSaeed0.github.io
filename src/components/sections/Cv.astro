@@ -54,7 +54,7 @@ const updated = profile.cv.updated
             data-track-label={`cv-${f.lang}`}
           >
             <Icon name="download" />
-            {files.length > 1 ? t('cv.downloadLang', { lang: localeMeta[f.lang].label }) : t('cv.download')}
+            {files.length > 1 || f.lang !== locale ? t('cv.downloadLang', { lang: localeMeta[f.lang].label }) : t('cv.download')}
           </a>
         ))}
         {files.length === 0 && mailto && (
