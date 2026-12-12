@@ -6,7 +6,7 @@
       "en": "Four years of daily professional work. Where I am strongest.",
       "ar": "أربع سنوات من العمل الاحترافي اليومي، وهي نقطة قوّتي الأساسية."
     },
-    "skills": ["SQL Server", "T-SQL", "Stored procedures", "Entity Framework Core", "SQLite", "Data validation"]
+    "skills": ["SQL Server", "T-SQL", "Stored procedures", "Entity Framework Core", "SQLite"]
   },
   {
     "id": "backend",

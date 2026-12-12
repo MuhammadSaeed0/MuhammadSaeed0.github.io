@@ -1,24 +1,46 @@
 [
   {
     "id": "z2data",
-    "organization": { "en": "Z2Data", "ar": "Z2Data" },
-    "role": { "en": "SQL Server Developer", "ar": "مطوّر SQL Server" },
+    "organization": {
+      "en": "Z2Data",
+      "ar": "Z2Data"
+    },
+    "role": {
+      "en": "Full Stack Developer - Database Developer",
+      "ar": "مطوّر Full Stack ومطوّر قواعد بيانات"
+    },
     "start": null,
     "end": null,
-    "periodNote": { "en": "4 years · current", "ar": "٤ سنوات · حاليًا" },
-    "summary": {
-      "en": "Professional SQL Server work: writing T-SQL and stored procedures, and preparing and validating the data behind reports and dashboards.",
-      "ar": "عمل احترافي على SQL Server: كتابة استعلامات T-SQL والإجراءات المخزّنة، وتجهيز البيانات التي تقوم عليها التقارير ولوحات المتابعة والتحقق من صحتها."
+    "periodNote": {
+      "en": "4 years · current",
+      "ar": "٤ سنوات · حاليًا"
     },
-    "highlights": { "en": [], "ar": [] },
-    "tags": ["SQL Server", "T-SQL", "Stored procedures"],
+    "summary": {
+      "en": "Four years of professional work with SQL Server.",
+      "ar": "أربع سنوات من العمل الاحترافي على SQL Server."
+    },
+    "highlights": {
+      "en": [],
+      "ar": []
+    },
+    "tags": [
+      "SQL Server"
+    ],
     "published": true,
-    "needsReview": ["role title", "start date", "summary wording"]
+    "needsReview": [
+      "start date (shown as '4 years · current' until set)"
+    ]
   },
   {
     "id": "independent",
-    "organization": { "en": "Independent projects", "ar": "مشاريع مستقلة" },
-    "role": { "en": "Full-stack developer", "ar": "مطوّر Full-Stack" },
+    "organization": {
+      "en": "Independent projects",
+      "ar": "مشاريع مستقلة"
+    },
+    "role": {
+      "en": "Full-stack developer",
+      "ar": "مطوّر Full-Stack"
+    },
     "start": "2022",
     "end": null,
     "periodNote": null,
@@ -38,7 +60,13 @@
         "كتبت خدمة OCR بلغة Python تعمل دون تدخّل، وتجعل ملفات PDF الممسوحة بالعربية والإنجليزية قابلة للبحث."
       ]
     },
-    "tags": ["C#", "ASP.NET Core", "Angular", "TypeScript", "Python"],
+    "tags": [
+      "C#",
+      "ASP.NET Core",
+      "Angular",
+      "TypeScript",
+      "Python"
+    ],
     "published": true
   }
 ]

@@ -74,6 +74,11 @@ for (const [label, width] of [['mobile', 360], ['tablet', 768], ['desktop', 1366
   await p.waitForTimeout(350);
   const closed = (await p.getAttribute('[data-menu-toggle]', 'aria-expanded')) === 'false';
   check('mobile menu opens, navigates and closes', hiddenBefore && visible && closed && p.url().endsWith('#projects'));
+  await p.click('[data-menu-toggle]');
+  await p.keyboard.press('Escape');
+  const escClosed = (await p.getAttribute('[data-menu-toggle]', 'aria-expanded')) === 'false';
+  const focusBack = await p.evaluate(() => document.activeElement?.hasAttribute('data-menu-toggle'));
+  check('Escape closes the mobile menu and returns focus', escClosed && focusBack);
   await ctx.close();
 }
 

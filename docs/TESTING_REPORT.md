@@ -13,14 +13,14 @@ npm run check:content                     # content validation (also runs in CI)
 
 `tests/site.test.mjs` uses Playwright (Chromium) and axe-core.
 
-## Automated results: 35 / 35 passed (local preview and live site)
+## Automated results: 36 / 36 passed (local preview and live site)
 
 | Area | Checks | Result |
 |---|---|---|
 | Language | `/` redirects to `/en/`; switcher opens `/ar/` with `lang="ar" dir="rtl"`; preference remembered on next visit (localStorage) | Pass |
-| Theme | Follows the OS setting; toggle switches; choice persists after reload; no flash of the wrong theme (inline head script) | Pass |
+| Theme | Follows the OS setting; toggle switches; choice persists after reload. No flash of the wrong theme by construction (inline script in `<head>` sets it before first paint; not measured) | Pass |
 | Responsive | No horizontal overflow at 360 px, 768 px, 1366 px on 9 pages (both languages, every project page, 404) | Pass |
-| Navigation | Mobile menu opens, navigates to the section and closes; Escape closes it | Pass |
+| Navigation | Mobile menu opens, navigates to the section and closes; Escape closes it and returns focus to the button | Pass |
 | Projects | All 5 shown; text search; empty state and reset; category filter; featured filter; Arabic search ignores diacritics | Pass |
 | Links | Every internal link, image, stylesheet and script resolves; every in-page anchor exists; 8 external links (GitHub repos, live demo, profile) return < 400 | Pass |
 | SEO | Title, description, canonical, Open Graph image, 3 `hreflang` links and exactly one `h1` per page; `robots.txt`, sitemap, OG images, favicon, manifest served | Pass |

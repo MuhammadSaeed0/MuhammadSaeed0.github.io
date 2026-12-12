@@ -1,7 +1,8 @@
 # Connecting a custom domain
 
-The site runs at `https://muhammadsaeed0.github.io/` today. Nothing in the code contains that URL except
-the default of `SITE_URL`, so moving to your own domain is configuration only. No purchase is needed until
+The site runs at `https://muhammadsaeed0.github.io/` today. The pages build every absolute URL from
+`SITE_URL` (the old address appears only as its default in `astro.config.mjs` and `deploy.yml`, plus the
+README and the `test:live` script), so moving to your own domain is configuration only. No purchase is needed until
 you decide on a domain.
 
 DNS values below are from GitHub's documentation, "Managing a custom domain for your GitHub Pages site"
