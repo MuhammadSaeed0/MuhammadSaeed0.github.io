@@ -1,1 +1,14 @@
-[]
+[
+  {
+    "id": "menufia-bsc",
+    "institution": { "en": "Menufia University", "ar": "جامعة المنوفية" },
+    "degree": {
+      "en": "Bachelor of Science in Physics and Computer Science",
+      "ar": "بكالوريوس العلوم في الفيزياء وعلوم الحاسب"
+    },
+    "start": "2018",
+    "end": "2022",
+    "notes": null,
+    "published": true
+  }
+]

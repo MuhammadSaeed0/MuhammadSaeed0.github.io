@@ -9,27 +9,39 @@
       "en": "Full Stack Developer - Database Developer",
       "ar": "مطوّر Full Stack ومطوّر قواعد بيانات"
     },
-    "start": null,
+    "start": "2022-09",
     "end": null,
-    "periodNote": {
-      "en": "4 years · current",
-      "ar": "٤ سنوات · حاليًا"
-    },
+    "periodNote": null,
     "summary": {
-      "en": "Four years of professional work with SQL Server.",
-      "ar": "أربع سنوات من العمل الاحترافي على SQL Server."
+      "en": "Data processing and SQL Server development: data import and export, complex queries and reports, and database solutions for the data teams.",
+      "ar": "معالجة البيانات وتطوير SQL Server: استيراد البيانات وتصديرها، والاستعلامات المعقّدة والتقارير، وحلول قواعد البيانات لفرق البيانات."
     },
     "highlights": {
-      "en": [],
-      "ar": []
+      "en": [
+        "Developed and maintained data import and export processes that move data reliably across systems.",
+        "Wrote and optimised complex SQL queries and reports for a range of data analysis and reporting needs.",
+        "Built database solutions that improved data availability, consistency and integrity for downstream analysis.",
+        "Worked with cross-functional teams to turn business requirements into database and data-processing solutions.",
+        "Applied data quality and governance practices in line with data security standards.",
+        "Implemented SQL-based solutions that made recurring data workflows more efficient and reliable."
+      ],
+      "ar": [
+        "طوّرت عمليات استيراد البيانات وتصديرها وصنتها، لنقل البيانات بين الأنظمة بشكل موثوق.",
+        "كتبت استعلامات SQL معقّدة وتقارير وحسّنت أداءها، لتلبية احتياجات متنوعة في تحليل البيانات وإعداد التقارير.",
+        "بنيت حلول قواعد بيانات حسّنت إتاحة البيانات واتساقها وسلامتها للتحليل اللاحق.",
+        "عملت مع فرق متعددة التخصصات لتحويل متطلبات العمل إلى حلول لقواعد البيانات ومعالجة البيانات.",
+        "طبّقت ممارسات جودة البيانات وحوكمتها بما يتوافق مع معايير أمن البيانات.",
+        "نفّذت حلولًا مبنية على SQL جعلت مسارات البيانات المتكررة أكثر كفاءة وموثوقية."
+      ]
     },
     "tags": [
-      "SQL Server"
+      "SQL Server",
+      "Query optimization",
+      "Data import & export",
+      "SQL reporting",
+      "Data quality"
     ],
-    "published": true,
-    "needsReview": [
-      "start date (shown as '4 years · current' until set)"
-    ]
+    "published": true
   },
   {
     "id": "independent",

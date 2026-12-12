@@ -47,7 +47,7 @@ const browser = await chromium.launch();
 }
 
 // 3. Layout: no horizontal overflow on any page, any width, both languages
-const pages = ['/en/', '/ar/', '/en/projects/devpath/', '/ar/projects/devpath/', '/en/projects/riwaq/', '/ar/projects/lessons-centre/', '/en/projects/pdf-ocr/', '/ar/projects/noxe/', '/404.html'];
+const pages = ['/en/', '/ar/', '/en/projects/devpath/', '/ar/projects/devpath/', '/en/projects/riwaq/', '/ar/projects/lessons-centre/', '/en/projects/pdf-ocr/', '/404.html'];
 for (const [label, width] of [['mobile', 360], ['tablet', 768], ['desktop', 1366]]) {
   const ctx = await browser.newContext({ viewport: { width, height: 800 } });
   const p = await ctx.newPage();
@@ -99,7 +99,7 @@ for (const [label, width] of [['mobile', 360], ['tablet', 768], ['desktop', 1366
   const ai = await visibleCards();
   await p.click('[data-filter="featured"]');
   const featured = await visibleCards();
-  check('projects: all shown initially', total === 5, String(total));
+  check('projects: all shown initially', total === 4, String(total));
   check('projects: text search', py === 1, String(py));
   check('projects: empty state + reset', none === 0 && emptyShown);
   check('projects: category filter', ai === 1, String(ai));
@@ -145,7 +145,9 @@ for (const [label, width] of [['mobile', 360], ['tablet', 768], ['desktop', 1366
     if (skipOwn && /muhammadsaeed0\.github\.io/i.test(u)) continue;
     try {
       const res = await p.request.get(u, { timeout: 25000 });
-      if (res.status() >= 400) extBroken.push(`${u} → ${res.status()}`);
+      // LinkedIn answers automated requests with its own 999 status; the profile is checked by hand.
+      const botBlocked = /linkedin\.com/i.test(u) && res.status() === 999;
+      if (res.status() >= 400 && !botBlocked) extBroken.push(`${u} → ${res.status()}`);
     } catch (e) { extBroken.push(`${u} → ${e.message.split('\n')[0]}`); }
   }
   check(`external links reachable (${external.size})`, extBroken.length === 0, extBroken.join(', '));

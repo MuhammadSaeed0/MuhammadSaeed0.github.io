@@ -210,7 +210,7 @@
     "tags": ["Angular 14", "TypeScript", "RxJS", "REST API"],
     "year": 2022,
     "featured": false,
-    "published": true,
+    "published": false,
     "order": 5,
     "repo": "https://github.com/MuhammadSaeed0/Noxe",
     "demo": null,
