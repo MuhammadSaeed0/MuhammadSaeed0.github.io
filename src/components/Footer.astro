@@ -1,0 +1,99 @@
+---
+import Icon from './Icon.astro';
+import { getProfile } from '../lib/content';
+import { useTranslations } from '../i18n/ui';
+import { repoUrl } from '../lib/site';
+import type { Locale } from '../content/types';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+const profile = await getProfile();
+const year = new Date().getFullYear();
+const socials = profile.socials.filter((s) => s.visible && s.url);
+---
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p class="copy">
+      © <span class="mono">{year}</span> {profile.name[locale]}.{' '}
+      <span class="muted">{t('footer.built')}</span>
+    </p>
+    <ul class="footer-links">
+      {socials.map((s) => (
+        <li>
+          <a
+            href={s.url}
+            aria-label={s.label[locale]}
+            target={s.url.startsWith('http') ? '_blank' : undefined}
+            rel={s.url.startsWith('http') ? 'noopener noreferrer' : undefined}
+            data-track="outbound"
+            data-track-label={`footer-${s.id}`}
+          >
+            <Icon name={s.icon} />
+          </a>
+        </li>
+      ))}
+      <li>
+        <a href={repoUrl} target="_blank" rel="noopener noreferrer" class="text-link" data-track="outbound" data-track-label="footer-source">
+          <Icon name="code" />
+          <span>{t('footer.source')}</span>
+        </a>
+      </li>
+      <li>
+        <a href="#main" class="text-link">
+          <Icon name="arrow-up" />
+          <span>{t('footer.top')}</span>
+        </a>
+      </li>
+    </ul>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: 1px solid var(--line);
+    padding-block: var(--space-xl);
+    font-size: 0.92rem;
+  }
+
+  .footer-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-m);
+  }
+
+  .footer-links {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    list-style: none;
+  }
+
+  .footer-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 2.5rem;
+    min-width: 2.5rem;
+    justify-content: center;
+    padding-inline: 0.5rem;
+    border-radius: 999px;
+    color: var(--ink-2);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .footer-links a:hover {
+    background: var(--surface-2);
+    color: var(--ink);
+  }
+
+  .footer-links svg {
+    width: 1.15rem;
+    height: 1.15rem;
+  }
+</style>

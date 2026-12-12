@@ -1,0 +1,38 @@
+[
+  {
+    "id": "data",
+    "title": { "en": "Data", "ar": "قواعد البيانات" },
+    "description": {
+      "en": "Four years of daily professional work. Where I am strongest.",
+      "ar": "أربع سنوات من العمل الاحترافي اليومي، وهي نقطة قوّتي الأساسية."
+    },
+    "skills": ["SQL Server", "T-SQL", "Stored procedures", "Entity Framework Core", "SQLite", "Data validation"]
+  },
+  {
+    "id": "backend",
+    "title": { "en": "Back end", "ar": "الواجهة الخلفية" },
+    "description": {
+      "en": "REST APIs and the services behind my full-stack projects.",
+      "ar": "واجهات REST والخدمات التي تقوم عليها مشاريعي المتكاملة."
+    },
+    "skills": ["C#", "ASP.NET Core Web API", "ASP.NET Core Identity", "JWT", "SignalR", "Background jobs", "xUnit"]
+  },
+  {
+    "id": "frontend",
+    "title": { "en": "Front end", "ar": "الواجهة الأمامية" },
+    "description": {
+      "en": "Typed, accessible interfaces in English and Arabic.",
+      "ar": "واجهات مكتوبة بأنواع صارمة وسهلة الوصول بالعربية والإنجليزية."
+    },
+    "skills": ["Angular", "TypeScript", "Signals", "RxJS", "HTML", "CSS / SCSS", "RTL layouts"]
+  },
+  {
+    "id": "tools",
+    "title": { "en": "Tools & AI", "ar": "الأدوات والذكاء الاصطناعي" },
+    "description": {
+      "en": "What I use to ship, automate and add AI features.",
+      "ar": "ما أستخدمه للنشر والأتمتة وإضافة مزايا الذكاء الاصطناعي."
+    },
+    "skills": ["Git & GitHub", "GitHub Actions", "Python", "PowerShell", "Claude API", "Tesseract OCR"]
+  }
+]

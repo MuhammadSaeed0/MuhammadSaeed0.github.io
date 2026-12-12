@@ -1,0 +1,116 @@
+---
+/**
+ * Education and certifications. Until entries are added to
+ * src/content/education.json and certifications.json, the section stays out
+ * of the page (and the menu), and the CV section offers the details instead.
+ */
+import Icon from '../Icon.astro';
+import { getCertifications, getEducation } from '../../lib/content';
+import { bidi, useTranslations } from '../../i18n/ui';
+import type { Locale } from '../../content/types';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+const education = await getEducation();
+const certs = await getCertifications();
+const years = (a: string | null, b: string | null) => [a, b].filter(Boolean).join(' – ');
+---
+{(education.length > 0 || certs.length > 0) && (
+  <section class="section" id="education" data-section="education" aria-labelledby="education-title">
+    <div class="container">
+      <header class="section-head">
+        <p class="kicker" data-reveal>{t('education.kicker')}</p>
+        <h2 class="display" id="education-title" data-reveal>{t('education.title')}</h2>
+      </header>
+      <div class="cols">
+        {education.length > 0 && (
+          <div>
+            <h3 class="col-title">{t('education.degrees')}</h3>
+            <ul class="list">
+              {education.map((e) => (
+                <li class="item" data-reveal>
+                  <p class="mono when">{years(e.start, e.end)}</p>
+                  <h4 set:html={bidi(e.degree[locale], locale)} />
+                  <p class="muted" set:html={bidi(e.institution[locale], locale)} />
+                  {e.notes && <p class="notes" set:html={bidi(e.notes[locale], locale)} />}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+        {certs.length > 0 && (
+          <div>
+            <h3 class="col-title">{t('education.certs')}</h3>
+            <ul class="list">
+              {certs.map((c) => (
+                <li class="item" data-reveal>
+                  {c.date && <p class="mono when">{c.date}</p>}
+                  <h4 set:html={bidi(c.name[locale], locale)} />
+                  <p class="muted" set:html={bidi(c.issuer[locale], locale)} />
+                  {c.url && (
+                    <a class="verify" href={c.url} target="_blank" rel="noopener noreferrer" data-track="outbound" data-track-label={`cert-${c.id}`}>
+                      {t('education.verify')}
+                      <Icon name="external" />
+                      <span class="visually-hidden">{t('external')}</span>
+                    </a>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </div>
+    </div>
+  </section>
+)}
+
+<style>
+  .cols {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+    gap: var(--space-2xl);
+  }
+
+  .col-title {
+    font-size: var(--step-1);
+    margin-bottom: var(--space-m);
+  }
+
+  .list {
+    list-style: none;
+  }
+
+  .item {
+    display: grid;
+    gap: 0.25rem;
+    padding-block: var(--space-l);
+    border-top: 1px solid var(--line);
+  }
+
+  .when {
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+
+  h4 {
+    font-size: var(--step-0);
+    font-weight: 600;
+  }
+
+  .verify {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    width: fit-content;
+    color: var(--accent-text);
+    font-size: 0.92rem;
+  }
+
+  .verify :global(svg) {
+    width: 0.95rem;
+    height: 0.95rem;
+  }
+</style>

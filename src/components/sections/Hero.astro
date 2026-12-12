@@ -1,0 +1,249 @@
+---
+import Icon from '../Icon.astro';
+import { getProfile, getSkillGroups } from '../../lib/content';
+import { bidi, useTranslations } from '../../i18n/ui';
+import type { Locale } from '../../content/types';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+const profile = await getProfile();
+const groups = await getSkillGroups();
+const rows = groups.slice(0, 4).map((g) => ({ area: g.title[locale], stack: g.skills.slice(0, 2).join(' · ') }));
+---
+<section class="hero" id="top" data-section="top">
+  <div class="container hero-grid">
+    <div class="hero-text">
+      <p class="kicker" data-reveal>{t('hero.eyebrow')}</p>
+      <h1 class="display hero-name" data-reveal style="--reveal-i:1">{profile.name[locale]}</h1>
+      <p class="hero-title" data-reveal style="--reveal-i:2" set:html={bidi(profile.title[locale], locale)} />
+      <p class="lede" data-reveal style="--reveal-i:3" set:html={bidi(profile.tagline[locale], locale)} />
+      <div class="hero-cta" data-reveal style="--reveal-i:4">
+        <a class="btn btn-primary" href="#projects">
+          {t('hero.cta.projects')}
+          <Icon name="arrow" class="flip-rtl" />
+        </a>
+        <a class="btn" href="#contact">{t('hero.cta.contact')}</a>
+      </div>
+      {profile.availability && (
+        <p class="availability" data-reveal style="--reveal-i:5">
+          <span class="dot" aria-hidden="true"></span>
+          <span set:html={bidi(profile.availability[locale], locale)} />
+        </p>
+      )}
+    </div>
+
+    <figure class="query-card" data-reveal style="--reveal-i:3" aria-hidden="true">
+      <div class="query-bar">
+        <span class="lights"><i></i><i></i><i></i></span>
+        <span class="mono file">profile.sql</span>
+      </div>
+      <pre class="query"><code><span class="k">SELECT</span> area, stack
+<span class="k">FROM</span>   developers
+<span class="k">WHERE</span>  name = <span class="s">'{profile.name.en}'</span>
+<span class="k">ORDER BY</span> experience <span class="k">DESC</span>;</code></pre>
+      <div class="result">
+        <table>
+          <thead>
+            <tr><th>area</th><th>stack</th></tr>
+          </thead>
+          <tbody>
+            {rows.map((r) => (
+              <tr><td dir="auto">{r.area}</td><td>{r.stack}</td></tr>
+            ))}
+          </tbody>
+        </table>
+        <p class="mono rows">({rows.length} rows affected)</p>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    padding-block: clamp(3.5rem, 2rem + 7vw, 8rem) clamp(4rem, 2rem + 6vw, 7rem);
+    overflow: hidden;
+  }
+
+  /* A faint grid, like graph paper, fading out toward the content. */
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse 70% 60% at 70% 30%, #000 10%, transparent 70%);
+    -webkit-mask-image: radial-gradient(ellipse 70% 60% at 70% 30%, #000 10%, transparent 70%);
+    opacity: 0.55;
+    pointer-events: none;
+  }
+
+  :global([dir='rtl']) .hero::before {
+    mask-image: radial-gradient(ellipse 70% 60% at 30% 30%, #000 10%, transparent 70%);
+    -webkit-mask-image: radial-gradient(ellipse 70% 60% at 30% 30%, #000 10%, transparent 70%);
+  }
+
+  .hero-grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    align-items: center;
+    gap: clamp(2rem, 1rem + 4vw, 5rem);
+  }
+
+  .hero-text {
+    display: grid;
+    gap: var(--space-l);
+    justify-items: start;
+  }
+
+  .hero-name {
+    font-size: var(--step-4);
+    line-height: 0.98;
+  }
+
+  .hero-title {
+    font-size: var(--step-1);
+    font-weight: 500;
+    color: var(--accent-text);
+    margin-top: calc(var(--space-s) * -1);
+  }
+
+  .hero-cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-s);
+    margin-top: var(--space-xs);
+  }
+
+  .availability {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.93rem;
+    color: var(--muted);
+  }
+
+  .dot {
+    position: relative;
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 4px var(--accent-soft);
+  }
+
+  /* SQL card: always left to right, it is code. */
+  .query-card {
+    margin: 0;
+    direction: ltr;
+    text-align: left;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-l);
+    box-shadow: var(--shadow-lift);
+    overflow: hidden;
+    font-size: 0.86rem;
+  }
+
+  .query-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 0.7rem 1rem;
+    border-bottom: 1px solid var(--line);
+    background: var(--bg-elevated);
+  }
+
+  .lights {
+    display: inline-flex;
+    gap: 0.35rem;
+  }
+
+  .lights i {
+    width: 0.62rem;
+    height: 0.62rem;
+    border-radius: 50%;
+    background: var(--line-strong);
+  }
+
+  .file {
+    color: var(--muted);
+    font-size: 0.8rem;
+  }
+
+  .query {
+    margin: 0;
+    padding: 1.1rem 1.2rem;
+    font-family: var(--font-mono);
+    line-height: 1.75;
+    color: var(--ink-2);
+    white-space: pre;
+    overflow-x: auto;
+  }
+
+  .k {
+    color: var(--accent-text);
+    font-weight: 500;
+  }
+
+  .s {
+    color: var(--warm);
+  }
+
+  .result {
+    border-top: 1px dashed var(--line-strong);
+    padding: 0.9rem 1.2rem 1rem;
+    background: var(--bg-elevated);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+  }
+
+  th {
+    text-align: left;
+    font-weight: 500;
+    color: var(--muted);
+    padding: 0.3rem 0.5rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  td {
+    padding: 0.42rem 0.5rem;
+    border-bottom: 1px solid var(--line);
+    color: var(--ink);
+  }
+
+  td[dir='auto']:lang(ar) {
+    font-family: var(--font-arabic);
+  }
+
+  tr:last-child td {
+    border-bottom: 0;
+  }
+
+  .rows {
+    margin-top: 0.6rem;
+    font-size: 0.76rem;
+    color: var(--muted);
+  }
+
+  @media (max-width: 860px) {
+    .hero-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .query-card {
+      max-width: 34rem;
+    }
+  }
+</style>

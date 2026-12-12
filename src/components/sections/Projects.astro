@@ -1,0 +1,180 @@
+---
+import Icon from '../Icon.astro';
+import ProjectCard from '../ProjectCard.astro';
+import { getProjects } from '../../lib/content';
+import { formatNumber, useTranslations } from '../../i18n/ui';
+import type { Locale, ProjectCategory } from '../../content/types';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+const projects = await getProjects();
+const order: ProjectCategory[] = ['fullstack', 'frontend', 'ai', 'tools'];
+const categories = order.filter((c) => projects.some((p) => p.category.includes(c)));
+const hasFeatured = projects.some((p) => p.featured);
+const countText = t('projects.count', {
+  n: formatNumber(projects.length, locale),
+  total: formatNumber(projects.length, locale),
+});
+---
+<section class="section" id="projects" data-section="projects" aria-labelledby="projects-title">
+  <div class="container" data-projects>
+    <header class="section-head">
+      <p class="kicker" data-reveal>{t('projects.kicker')}</p>
+      <h2 class="display" id="projects-title" data-reveal>{t('projects.title')}</h2>
+      <p data-reveal>{t('projects.intro')}</p>
+    </header>
+
+    <!-- Hidden without JavaScript: the full list is shown instead. -->
+    <div class="tools" data-project-tools hidden>
+      <label class="search">
+        <span class="visually-hidden">{t('projects.search')}</span>
+        <Icon name="search" />
+        <input
+          type="search"
+          data-project-search
+          placeholder={t('projects.searchPlaceholder')}
+          autocomplete="off"
+          spellcheck="false"
+        />
+      </label>
+      <div class="chips" role="group" aria-label={t('projects.filter')}>
+        <button type="button" class="chip" data-filter="all" aria-pressed="true">{t('projects.all')}</button>
+        {hasFeatured && (
+          <button type="button" class="chip" data-filter="featured" aria-pressed="false">
+            {t('projects.featuredOnly')}
+          </button>
+        )}
+        {categories.map((c) => (
+          <button type="button" class="chip" data-filter={c} aria-pressed="false">{t(`cat.${c}`)}</button>
+        ))}
+      </div>
+      <p class="count mono" data-project-count data-template={t('projects.count')} aria-live="polite">{countText}</p>
+    </div>
+
+    <ul class="grid" role="list">
+      {projects.map((p, i) => <ProjectCard project={p} locale={locale} index={i} />)}
+    </ul>
+
+    <div class="empty" data-project-empty hidden>
+      <p>{t('projects.empty')}</p>
+      <button type="button" class="btn" data-project-reset>{t('projects.reset')}</button>
+    </div>
+  </div>
+</section>
+
+<style>
+  .tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-m) var(--space-l);
+    margin-bottom: var(--space-xl);
+  }
+
+  .tools[hidden] {
+    display: none;
+  }
+
+  .search {
+    position: relative;
+    flex: 1 1 18rem;
+    max-width: 24rem;
+  }
+
+  .search :global(svg) {
+    position: absolute;
+    inset-inline-start: 0.95rem;
+    top: 50%;
+    width: 1.05rem;
+    height: 1.05rem;
+    translate: 0 -50%;
+    color: var(--muted);
+    pointer-events: none;
+  }
+
+  .search input {
+    width: 100%;
+    min-height: 2.9rem;
+    padding: 0.6rem 1rem;
+    padding-inline-start: 2.6rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--ink);
+    font: inherit;
+    font-size: 0.96rem;
+    transition: border-color var(--dur) ease, box-shadow var(--dur) ease;
+  }
+
+  .search input::placeholder {
+    color: var(--muted);
+  }
+
+  .search input:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .chip {
+    min-height: 2.5rem;
+    padding: 0.4rem 0.95rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    background: transparent;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: background-color var(--dur) ease, color var(--dur) ease, border-color var(--dur) ease;
+  }
+
+  .chip:hover {
+    border-color: var(--ink);
+  }
+
+  .chip[aria-pressed='true'] {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--bg);
+  }
+
+  .count {
+    margin-inline-start: auto;
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+
+  :lang(ar) .count {
+    font-family: var(--font-arabic);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+    gap: var(--space-l);
+    list-style: none;
+  }
+
+  .empty {
+    display: grid;
+    justify-items: center;
+    gap: var(--space-m);
+    padding: var(--space-2xl) var(--space-m);
+    border: 1px dashed var(--line-strong);
+    border-radius: var(--radius-l);
+    color: var(--muted);
+    text-align: center;
+  }
+
+  .empty[hidden] {
+    display: none;
+  }
+</style>

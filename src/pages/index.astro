@@ -1,0 +1,38 @@
+---
+/**
+ * Root page: sends visitors to their saved language (localStorage), or to
+ * English by default. Without JavaScript the meta refresh and the visible
+ * links do the same job.
+ */
+import { localeUrl, url } from '../i18n/ui';
+const en = localeUrl('en');
+const ar = localeUrl('ar');
+const site = Astro.site!;
+---
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mohamed Saeed · محمد سعيد</title>
+    <meta name="description" content="Portfolio of Mohamed Saeed, full-stack .NET and Angular developer. English and Arabic." />
+    <link rel="canonical" href={new URL(en, site).href} />
+    <link rel="alternate" hreflang="en" href={new URL(en, site).href} />
+    <link rel="alternate" hreflang="ar" href={new URL(ar, site).href} />
+    <link rel="alternate" hreflang="x-default" href={new URL(en, site).href} />
+    <link rel="icon" href={url('favicon.svg')} type="image/svg+xml" />
+    <script is:inline define:vars={{ en, ar }}>
+      var lang = null;
+      try { lang = localStorage.getItem('lang'); } catch (e) {}
+      location.replace((lang === 'ar' ? ar : en) + location.hash);
+    </script>
+    <noscript><meta http-equiv="refresh" content={`0; url=${en}`} /></noscript>
+    <style>
+      body { font-family: system-ui, sans-serif; display: grid; place-items: center; min-height: 100vh; margin: 0; background: #f5f2ec; color: #16181c; }
+      a { color: inherit; margin: 0 0.75rem; }
+    </style>
+  </head>
+  <body>
+    <p><a href={en}>English</a> · <a href={ar} lang="ar">العربية</a></p>
+  </body>
+</html>

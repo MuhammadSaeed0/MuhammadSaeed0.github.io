@@ -1,0 +1,180 @@
+---
+import Icon from './Icon.astro';
+import ProjectCover from './ProjectCover.astro';
+import { bidi, localeUrl, useTranslations } from '../i18n/ui';
+import type { Locale, Project } from '../content/types';
+
+interface Props {
+  project: Project;
+  locale: Locale;
+  index: number;
+}
+const { project: p, locale, index } = Astro.props;
+const t = useTranslations(locale);
+const href = localeUrl(locale, `projects/${p.slug}/`);
+const search = [p.title.en, p.title.ar, p.summary[locale], ...p.tags, ...p.category.map((c) => t(`cat.${c}`))].join(' ');
+---
+<li
+  class:list={['card', { featured: p.featured }]}
+  data-project
+  data-categories={p.category.join(' ')}
+  data-featured={String(p.featured)}
+  data-search={search}
+  data-reveal
+  style={`--reveal-i:${index % 3}`}
+>
+  <a class="card-cover" href={href} tabindex="-1" aria-hidden="true">
+    <ProjectCover project={p} locale={locale} />
+  </a>
+  <div class="card-body">
+    <div class="card-meta mono">
+      <span>{p.category.map((c) => t(`cat.${c}`)).join(' · ')}</span>
+      <span>{p.year}</span>
+    </div>
+    <h3>
+      <a href={href} class="card-link">{p.title[locale]}</a>
+      {p.featured && (
+        <span class="badge">
+          <Icon name="star" />
+          {t('projects.featured')}
+        </span>
+      )}
+    </h3>
+    <p class="summary" set:html={bidi(p.summary[locale], locale)} />
+    <ul class="tag-list">
+      {p.tags.slice(0, 5).map((tag) => <li class="tag">{tag}</li>)}
+    </ul>
+    <div class="card-actions">
+      <a class="btn btn-sm" href={href}>
+        {t('projects.details')}
+        <Icon name="arrow" class="flip-rtl" />
+      </a>
+      {p.repo && (
+        <a class="btn btn-ghost btn-sm" href={p.repo} target="_blank" rel="noopener noreferrer" data-track="outbound" data-track-label={`repo-${p.slug}`}>
+          <Icon name="github" />
+          {t('projects.code')}
+          <span class="visually-hidden">{t('external')}</span>
+        </a>
+      )}
+      {p.demo && (
+        <a class="btn btn-ghost btn-sm" href={p.demo} target="_blank" rel="noopener noreferrer" data-track="outbound" data-track-label={`demo-${p.slug}`}>
+          <Icon name="external" />
+          {t('projects.demo')}
+          <span class="visually-hidden">{t('external')}</span>
+        </a>
+      )}
+    </div>
+  </div>
+</li>
+
+<style>
+  .card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-l);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition:
+      transform 400ms var(--ease-out),
+      box-shadow 400ms var(--ease-out),
+      border-color var(--dur) ease;
+  }
+
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lift);
+    border-color: var(--line-strong);
+  }
+
+  .card:hover :global(.cover-img) {
+    transform: scale(1.03);
+  }
+
+  .card[hidden] {
+    display: none;
+  }
+
+  .card-cover {
+    display: block;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .card-body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-s);
+    padding: var(--space-l);
+    flex: 1;
+  }
+
+  .card-meta {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-s);
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+
+  :lang(ar) .card-meta span:first-child {
+    font-family: var(--font-arabic);
+  }
+
+  h3 {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.75rem;
+    font-size: var(--step-1);
+  }
+
+  .card-link {
+    text-decoration: none;
+  }
+
+  .card-link:hover {
+    text-decoration: underline;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.12rem 0.55rem;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent-text);
+    font-size: 0.75rem;
+    font-weight: 500;
+  }
+
+  .badge :global(svg) {
+    width: 0.85rem;
+    height: 0.85rem;
+  }
+
+  .summary {
+    color: var(--ink-2);
+    font-size: 0.97rem;
+  }
+
+  .tag-list {
+    margin-top: auto;
+    padding-top: var(--space-xs);
+  }
+
+  .card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin-top: var(--space-xs);
+  }
+
+  .btn-sm {
+    min-height: 2.5rem;
+    padding: 0.45rem 0.9rem;
+    font-size: 0.9rem;
+  }
+</style>

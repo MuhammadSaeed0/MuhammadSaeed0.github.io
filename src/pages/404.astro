@@ -1,0 +1,68 @@
+---
+/**
+ * GitHub Pages serves this file for any unknown URL. The language is picked
+ * from the URL path (/ar/...) or the saved preference, on the client.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { localeUrl, useTranslations } from '../i18n/ui';
+const en = useTranslations('en');
+const ar = useTranslations('ar');
+---
+<BaseLayout locale="en" title={en('404.title')} noindex>
+  <section class="nf">
+    <div class="container nf-inner">
+      <p class="code display" aria-hidden="true">404</p>
+      <div lang="en" dir="ltr" class="block">
+        <h1>{en('404.title')}</h1>
+        <p class="muted">{en('404.text')}</p>
+        <a class="btn btn-primary" href={localeUrl('en')}>{en('404.home')}</a>
+      </div>
+      <div lang="ar" dir="rtl" class="block ar">
+        <h2>{ar('404.title')}</h2>
+        <p class="muted">{ar('404.text')}</p>
+        <a class="btn" href={localeUrl('ar')}>{ar('404.home')}</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .nf {
+    padding-block: var(--space-section);
+  }
+
+  .nf-inner {
+    display: grid;
+    gap: var(--space-xl);
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+
+  .code {
+    grid-column: 1 / -1;
+    font-size: clamp(5rem, 3rem + 10vw, 11rem);
+    line-height: 0.9;
+    color: var(--accent-text);
+  }
+
+  .block {
+    display: grid;
+    gap: var(--space-m);
+    justify-items: start;
+  }
+
+  .ar {
+    font-family: var(--font-arabic);
+  }
+
+  h1,
+  h2 {
+    font-size: var(--step-2);
+  }
+
+  @media (max-width: 720px) {
+    .nf-inner {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

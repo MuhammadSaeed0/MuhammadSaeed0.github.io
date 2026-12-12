@@ -1,0 +1,148 @@
+---
+/**
+ * CV section. Shows download buttons for each PDF configured in
+ * src/content/profile.json ("cv"). With no PDF configured it offers a working
+ * "request by email" link instead, so there is never a dead button.
+ */
+import Icon from '../Icon.astro';
+import { getCertifications, getEducation, getProfile } from '../../lib/content';
+import { localeMeta, url, useTranslations } from '../../i18n/ui';
+import type { Locale } from '../../content/types';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+const profile = await getProfile();
+const files = (['en', 'ar'] as Locale[])
+  .filter((l) => profile.cv[l])
+  // The visitor's language first.
+  .sort((a) => (a === locale ? -1 : 1))
+  .map((l) => ({ lang: l, href: url(profile.cv[l]!) }));
+const hasEducation = (await getEducation()).length + (await getCertifications()).length > 0;
+const mailto = profile.email
+  ? `mailto:${profile.email}?subject=${encodeURIComponent(t('cv.requestSubject'))}`
+  : null;
+const updated = profile.cv.updated
+  ? new Intl.DateTimeFormat(locale === 'ar' ? 'ar-EG' : 'en-GB', { year: 'numeric', month: 'long' }).format(
+      new Date(profile.cv.updated),
+    )
+  : null;
+---
+<section class="section" id="cv" data-section="cv" aria-labelledby="cv-title">
+  <div class="container">
+    <div class="cv-panel" data-reveal>
+      <div class="cv-text">
+        <p class="kicker">{t('cv.kicker')}</p>
+        <h2 class="display" id="cv-title">{t('cv.title')}</h2>
+        {files.length > 0 ? (
+          <p class="muted">{t('cv.text')}</p>
+        ) : (
+          <p class="muted">{t('cv.requestText')}</p>
+        )}
+        {!hasEducation && files.length === 0 && <p class="muted small">{t('education.empty')}</p>}
+        {updated && <p class="mono small">{t('cv.updated', { date: updated })}</p>}
+      </div>
+      <div class="cv-actions">
+        {files.map((f, i) => (
+          <a
+            class:list={['btn', { 'btn-primary': i === 0 }]}
+            href={f.href}
+            download
+            data-track="cv-download"
+            data-track-label={`cv-${f.lang}`}
+          >
+            <Icon name="download" />
+            {files.length > 1 ? t('cv.downloadLang', { lang: localeMeta[f.lang].label }) : t('cv.download')}
+          </a>
+        ))}
+        {files.length === 0 && mailto && (
+          <a class="btn btn-primary" href={mailto} data-track="cv-request" data-track-label="cv-request">
+            <Icon name="mail" />
+            {t('cv.request')}
+          </a>
+        )}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .section {
+    border-top: 0;
+    padding-block: var(--space-xl);
+  }
+
+  .cv-panel {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-xl);
+    padding: clamp(1.75rem, 1rem + 3vw, 3.5rem);
+    border-radius: var(--radius-l);
+    background: var(--ink);
+    color: var(--bg);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cv-panel::after {
+    content: '';
+    position: absolute;
+    inset-block: -40%;
+    inset-inline-end: -10%;
+    width: 45%;
+    background: radial-gradient(circle, color-mix(in srgb, var(--accent) 45%, transparent), transparent 65%);
+    pointer-events: none;
+  }
+
+  .cv-text {
+    display: grid;
+    gap: var(--space-s);
+    max-width: 36rem;
+    position: relative;
+  }
+
+  .cv-text .kicker {
+    color: color-mix(in srgb, var(--bg) 70%, var(--accent));
+  }
+
+  h2 {
+    font-size: var(--step-3);
+  }
+
+  .cv-text .muted {
+    color: color-mix(in srgb, var(--bg) 72%, var(--ink));
+  }
+
+  .small {
+    font-size: 0.9rem;
+  }
+
+  .cv-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-s);
+    position: relative;
+  }
+
+  .cv-actions .btn {
+    --btn-bg: transparent;
+    --btn-fg: var(--bg);
+    --btn-border: color-mix(in srgb, var(--bg) 40%, transparent);
+  }
+
+  .cv-actions .btn-primary {
+    --btn-bg: var(--bg);
+    --btn-fg: var(--ink);
+    --btn-border: var(--bg);
+  }
+
+  .cv-actions .btn:hover {
+    --btn-bg: var(--accent);
+    --btn-fg: var(--accent-ink);
+    --btn-border: var(--accent);
+  }
+</style>

@@ -1,0 +1,44 @@
+[
+  {
+    "id": "z2data",
+    "organization": { "en": "Z2Data", "ar": "Z2Data" },
+    "role": { "en": "SQL Server Developer", "ar": "مطوّر SQL Server" },
+    "start": null,
+    "end": null,
+    "periodNote": { "en": "4 years · current", "ar": "٤ سنوات · حاليًا" },
+    "summary": {
+      "en": "Professional SQL Server work: writing T-SQL and stored procedures, and preparing and validating the data behind reports and dashboards.",
+      "ar": "عمل احترافي على SQL Server: كتابة استعلامات T-SQL والإجراءات المخزّنة، وتجهيز البيانات التي تقوم عليها التقارير ولوحات المتابعة والتحقق من صحتها."
+    },
+    "highlights": { "en": [], "ar": [] },
+    "tags": ["SQL Server", "T-SQL", "Stored procedures"],
+    "published": true,
+    "needsReview": ["role title", "start date", "summary wording"]
+  },
+  {
+    "id": "independent",
+    "organization": { "en": "Independent projects", "ar": "مشاريع مستقلة" },
+    "role": { "en": "Full-stack developer", "ar": "مطوّر Full-Stack" },
+    "start": "2022",
+    "end": null,
+    "periodNote": null,
+    "summary": {
+      "en": "Designing, building and documenting complete applications in my own time, published as open source on GitHub.",
+      "ar": "تصميم تطبيقات متكاملة وبناؤها وتوثيقها في وقتي الخاص، ونشرها مفتوحة المصدر على GitHub."
+    },
+    "highlights": {
+      "en": [
+        "Built DevPath, a bilingual learning platform on ASP.NET Core 10, EF Core 10 and Angular 22 with accounts, admin approval, a practice lab and a CV builder.",
+        "Built Riwaq, an AI-assisted study platform that turns textbooks into a tutor that cites the exact pages its answers rely on.",
+        "Wrote an unattended OCR service in Python that makes scanned Arabic and English PDFs searchable."
+      ],
+      "ar": [
+        "بنيت DevPath، منصة تعلّم ثنائية اللغة على ASP.NET Core 10 وEF Core 10 وAngular 22، فيها حسابات مستخدمين وموافقة إدارية ومعمل تدريب ومنشئ للسيرة الذاتية.",
+        "بنيت رِواق، منصة مذاكرة بمساعدة الذكاء الاصطناعي تحوّل الكتاب المدرسي إلى معلّم يستشهد بالصفحات التي بنى عليها إجابته.",
+        "كتبت خدمة OCR بلغة Python تعمل دون تدخّل، وتجعل ملفات PDF الممسوحة بالعربية والإنجليزية قابلة للبحث."
+      ]
+    },
+    "tags": ["C#", "ASP.NET Core", "Angular", "TypeScript", "Python"],
+    "published": true
+  }
+]

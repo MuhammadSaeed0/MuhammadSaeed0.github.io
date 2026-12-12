@@ -1,0 +1,69 @@
+{
+  "name": { "en": "Mohamed Saeed", "ar": "محمد سعيد" },
+  "initials": "MS",
+  "title": {
+    "en": "Full-Stack .NET & Angular Developer",
+    "ar": "مطوّر برمجيات Full-Stack باستخدام ‎.NET وAngular"
+  },
+  "tagline": {
+    "en": "Four years of professional SQL Server work, now building complete bilingual products with ASP.NET Core and Angular.",
+    "ar": "أربع سنوات من العمل الاحترافي على SQL Server، وأبني اليوم منتجات متكاملة ثنائية اللغة باستخدام ASP.NET Core وAngular."
+  },
+  "about": {
+    "en": [
+      "I have spent four years working professionally with SQL Server at Z2Data. Data was where I started, and getting it right still shapes how I build software.",
+      "Over the last few years I have grown into full-stack development with C#, ASP.NET Core and Angular. My public projects are complete products rather than tutorials: accounts, bilingual interfaces, tests, and written guides for running and deploying them.",
+      "I care about software that feels native in Arabic as well as English, from right-to-left layouts to Arabic OCR for scanned books."
+    ],
+    "ar": [
+      "عملت أربع سنوات بشكل احترافي على SQL Server في شركة Z2Data. بدأت رحلتي من البيانات، وما زالت دقّتها تحكم طريقتي في بناء البرمجيات.",
+      "خلال السنوات الأخيرة توسّعت إلى تطوير الأنظمة المتكاملة باستخدام C# وASP.NET Core وAngular. مشاريعي المنشورة منتجات كاملة وليست تمارين: حسابات مستخدمين، وواجهات ثنائية اللغة، واختبارات، وأدلة مكتوبة للتشغيل والنشر.",
+      "يهمّني أن تبدو البرمجيات طبيعية بالعربية كما هي بالإنجليزية، من تخطيطات الاتجاه من اليمين إلى اليسار حتى التعرّف الضوئي على النصوص العربية في الكتب الممسوحة."
+    ]
+  },
+  "location": null,
+  "email": "muhammadssaeed0@gmail.com",
+  "highlights": [
+    {
+      "value": { "en": "4 yrs", "ar": "٤ سنوات" },
+      "label": { "en": "professional SQL Server experience", "ar": "خبرة احترافية في SQL Server" }
+    },
+    {
+      "value": { "en": "5", "ar": "٥" },
+      "label": { "en": "open-source projects on GitHub", "ar": "مشاريع مفتوحة المصدر على GitHub" }
+    },
+    {
+      "value": { "en": "EN · AR", "ar": "عربي · إنجليزي" },
+      "label": { "en": "bilingual products with full RTL support", "ar": "منتجات ثنائية اللغة بدعم كامل للاتجاه من اليمين لليسار" }
+    }
+  ],
+  "cv": { "en": null, "ar": null, "updated": null },
+  "photo": null,
+  "availability": {
+    "en": "Open to full-stack .NET and Angular roles.",
+    "ar": "متاح لفرص العمل في تطوير ‎.NET وAngular."
+  },
+  "socials": [
+    {
+      "id": "github",
+      "icon": "github",
+      "label": { "en": "GitHub", "ar": "GitHub" },
+      "url": "https://github.com/MuhammadSaeed0",
+      "visible": true
+    },
+    {
+      "id": "email",
+      "icon": "mail",
+      "label": { "en": "Email", "ar": "البريد الإلكتروني" },
+      "url": "mailto:muhammadssaeed0@gmail.com",
+      "visible": true
+    },
+    {
+      "id": "linkedin",
+      "icon": "linkedin",
+      "label": { "en": "LinkedIn", "ar": "LinkedIn" },
+      "url": "",
+      "visible": false
+    }
+  ]
+}

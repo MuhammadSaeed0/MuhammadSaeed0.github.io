@@ -1,0 +1,220 @@
+[
+  {
+    "slug": "devpath",
+    "title": { "en": "DevPath", "ar": "مسار المبرمج (DevPath)" },
+    "summary": {
+      "en": "A bilingual learning platform that takes beginners from their first line of code to full-stack .NET and Angular developer.",
+      "ar": "منصة تعلّم ثنائية اللغة تأخذ المبتدئ من أول سطر برمجي حتى يصبح مطوّر Full-Stack باستخدام ‎.NET وAngular."
+    },
+    "description": {
+      "en": [
+        "DevPath combines a personalised roadmap, four practical projects, a practice lab, interview preparation, notes, spaced review, analytics and a career-readiness view in one application.",
+        "Every account has its own private progress. New accounts confirm their email and are approved by an administrator before they can use the app. The whole interface works in English and Arabic, with right-to-left layouts and a dark theme."
+      ],
+      "ar": [
+        "يجمع DevPath في تطبيق واحد خارطة تعلّم مخصّصة، وأربعة مشاريع عملية، ومعمل تدريب، وتحضيرًا للمقابلات، وملاحظات، ومراجعة متباعدة، وتحليلات، وعرضًا لمدى الجاهزية لسوق العمل.",
+        "لكل حساب تقدّمه الخاص. يؤكّد المستخدم الجديد بريده الإلكتروني ثم يوافق عليه المسؤول قبل استخدام التطبيق. الواجهة كاملة بالعربية والإنجليزية، مع دعم الاتجاه من اليمين لليسار والوضع الداكن."
+      ]
+    },
+    "features": {
+      "en": [
+        "Personalised roadmap with progress per technology and phase",
+        "Practice lab with code runners",
+        "CV builder with several templates",
+        "Email confirmation and administrator approval for new accounts",
+        "English and Arabic interface with RTL and dark mode",
+        "Automated tests with xUnit and CI on GitHub Actions"
+      ],
+      "ar": [
+        "خارطة تعلّم مخصّصة مع نسبة التقدّم لكل تقنية ومرحلة",
+        "معمل تدريب لتشغيل الأكواد",
+        "منشئ سيرة ذاتية بعدة قوالب",
+        "تأكيد البريد الإلكتروني وموافقة المسؤول على الحسابات الجديدة",
+        "واجهة عربية وإنجليزية مع دعم RTL والوضع الداكن",
+        "اختبارات آلية باستخدام xUnit وتكامل مستمر عبر GitHub Actions"
+      ]
+    },
+    "category": ["fullstack"],
+    "tags": ["ASP.NET Core 10", "EF Core 10", "Angular 22", "TypeScript", "SQL Server", "xUnit"],
+    "year": 2026,
+    "featured": true,
+    "published": true,
+    "order": 1,
+    "repo": "https://github.com/MuhammadSaeed0/Roadmap",
+    "demo": null,
+    "accent": "#2f7d6d",
+    "images": [
+      { "file": "devpath-dashboard-en-light.png", "alt": { "en": "DevPath dashboard in English, light theme", "ar": "لوحة DevPath بالإنجليزية في الوضع الفاتح" } },
+      { "file": "devpath-dashboard-ar-dark.png", "alt": { "en": "DevPath dashboard in Arabic, dark theme, right to left", "ar": "لوحة DevPath بالعربية في الوضع الداكن" } },
+      { "file": "devpath-topic-en.png", "alt": { "en": "A DevPath topic page", "ar": "صفحة موضوع في DevPath" } },
+      { "file": "devpath-practice-en.png", "alt": { "en": "The DevPath practice lab", "ar": "معمل التدريب في DevPath" } },
+      { "file": "devpath-mobile-ar-menu.png", "alt": { "en": "DevPath mobile menu in Arabic", "ar": "قائمة DevPath على الجوال بالعربية" } }
+    ]
+  },
+  {
+    "slug": "riwaq",
+    "title": { "en": "Riwaq Learning", "ar": "رِواق" },
+    "summary": {
+      "en": "An AI-assisted study platform that turns a textbook into a personal tutor, a revision system and an exam-preparation space.",
+      "ar": "منصة مذاكرة بمساعدة الذكاء الاصطناعي تحوّل الكتاب المدرسي إلى معلّم خاص ونظام مراجعة ومساحة للاستعداد للامتحانات."
+    },
+    "description": {
+      "en": [
+        "Riwaq is built for Arabic-speaking high-school students. A student adds a PDF textbook, photos of pages or a YouTube lesson. Riwaq extracts the text page by page, detects chapters, indexes it for search and builds a study environment around it.",
+        "The tutor's answers cite the exact pages they rely on. Around it sit summaries, FSRS flashcards, validated quizzes and mock exams, an adaptive study plan, focus sessions and learning analytics. The interface is Arabic-first with a full English mode."
+      ],
+      "ar": [
+        "رِواق موجّه لطلاب المرحلة الثانوية الناطقين بالعربية. يضيف الطالب كتابًا بصيغة PDF أو صورًا لصفحاته أو درسًا من YouTube، فيستخرج رِواق النص صفحةً صفحة، ويتعرّف على الفصول، ويفهرسه للبحث، ثم يبني حوله بيئة مذاكرة كاملة.",
+        "يجيب المعلّم من صفحات الكتاب نفسه ويذكر الصفحات التي اعتمد عليها. وحوله ملخّصات، وبطاقات مراجعة بخوارزمية FSRS، واختبارات ونماذج امتحانات، وخطة مذاكرة متكيّفة، وجلسات تركيز، وتحليلات للتقدّم. الواجهة عربية أولًا مع وضع إنجليزي كامل."
+      ]
+    },
+    "features": {
+      "en": [
+        "Tutor answers that cite the textbook pages they use",
+        "PDF, photo and YouTube sources, with Arabic text repair",
+        "Semantic search running locally with an ONNX model",
+        "FSRS flashcards, quizzes, mock exams and study plans",
+        "Real-time updates with SignalR and a background job worker",
+        "Clean architecture: Domain, Application, Infrastructure and API projects"
+      ],
+      "ar": [
+        "إجابات تستشهد بصفحات الكتاب التي اعتمدت عليها",
+        "مصادر من PDF والصور وYouTube مع إصلاح النص العربي",
+        "بحث دلالي يعمل محليًا بنموذج ONNX",
+        "بطاقات مراجعة FSRS واختبارات ونماذج امتحانات وخطط مذاكرة",
+        "تحديثات لحظية عبر SignalR ومعالج مهام في الخلفية",
+        "معمارية نظيفة بطبقات Domain وApplication وInfrastructure وAPI"
+      ]
+    },
+    "category": ["fullstack", "ai"],
+    "tags": ["ASP.NET Core 10", "EF Core 10", "Angular 22", "SQL Server", "SignalR", "Claude API", "ONNX"],
+    "year": 2026,
+    "featured": true,
+    "published": true,
+    "order": 2,
+    "repo": "https://github.com/MuhammadSaeed0/Personal-Tutor",
+    "demo": null,
+    "accent": "#b4632b",
+    "images": []
+  },
+  {
+    "slug": "lessons-centre",
+    "title": { "en": "Lessons Centre Manager", "ar": "نظام إدارة السناتر" },
+    "summary": {
+      "en": "An Arabic, right-to-left management system for private-lesson centres: students, groups, attendance and payments.",
+      "ar": "نظام عربي لإدارة مراكز الدروس الخصوصية: الطلاب والمجموعات والحضور والمدفوعات."
+    },
+    "description": {
+      "en": [
+        "A live demo of a management system for tuition centres, built as a single ASP.NET Core 10 and Angular project. It ships with realistic sample data: 64 students, 12 groups, 6 teachers and four months of subscriptions, payments and attendance.",
+        "Visitors can try temporary roles (manager, reception or parent) without creating an account. The server enforces business rules, such as refusing to enrol a student in a group from a different school year."
+      ],
+      "ar": [
+        "عرض حيّ لنظام إدارة مراكز الدروس، مبني كمشروع واحد بـ ASP.NET Core 10 وAngular. يأتي ببيانات تجريبية واقعية: ٦٤ طالبًا و١٢ مجموعة و٦ مدرّسين وأربعة أشهر من الاشتراكات والمدفوعات والحضور.",
+        "يستطيع الزائر تجربة أدوار مؤقتة (مدير أو استقبال أو وليّ أمر) دون إنشاء حساب. ويطبّق الخادم قواعد العمل، مثل رفض تسجيل طالب في مجموعة من صف دراسي مختلف."
+      ]
+    },
+    "features": {
+      "en": [
+        "Students, groups, teachers, attendance and payments",
+        "Role-based practice sessions for manager, reception and parent",
+        "Server-side validation of enrolment rules",
+        "Arabic-first right-to-left interface",
+        "Automatic deployment with GitHub Actions and a post-deploy smoke test"
+      ],
+      "ar": [
+        "إدارة الطلاب والمجموعات والمدرّسين والحضور والمدفوعات",
+        "جلسات تجريبية حسب الدور: مدير واستقبال ووليّ أمر",
+        "تحقّق من قواعد التسجيل على الخادم",
+        "واجهة عربية من اليمين لليسار",
+        "نشر تلقائي عبر GitHub Actions مع فحص للموقع بعد النشر"
+      ]
+    },
+    "category": ["fullstack"],
+    "tags": ["ASP.NET Core 10", "EF Core", "Angular", "TypeScript", "SQLite", "GitHub Actions"],
+    "year": 2026,
+    "featured": true,
+    "published": true,
+    "order": 3,
+    "repo": "https://github.com/MuhammadSaeed0/lessons-centre-demo",
+    "demo": "https://lessons-centre-demo.runasp.net/",
+    "accent": "#3f5fa8",
+    "images": [
+      { "file": "lessons-sample-students.webp", "alt": { "en": "Students list in the lessons centre demo", "ar": "قائمة الطلاب في ديمو إدارة السناتر" } },
+      { "file": "lessons-sample-attendance.webp", "alt": { "en": "Attendance sheet for a group session", "ar": "كشف الحضور لحصة مجموعة" } },
+      { "file": "lessons-sample-report.webp", "alt": { "en": "Payments report", "ar": "تقرير المدفوعات" } }
+    ]
+  },
+  {
+    "slug": "pdf-ocr",
+    "title": { "en": "PDF OCR for Arabic", "ar": "OCR لملفات PDF العربية" },
+    "summary": {
+      "en": "A Windows service that watches a folder of scanned PDFs and saves searchable copies, tuned for Arabic school books.",
+      "ar": "أداة لنظام Windows تراقب مجلدًا من ملفات PDF الممسوحة وتحفظ نسخًا قابلة للبحث، ومضبوطة للكتب المدرسية العربية."
+    },
+    "description": {
+      "en": [
+        "PDF OCR adds an invisible text layer to every page of a scanned PDF using Tesseract's most accurate Arabic model, with image clean-up made for Arabic school books and photographed pages. The language of each book is detected automatically.",
+        "It is built to run unattended: crash-safe outputs, a persistent state file, automatic retries, a rotating log and a lock so only one copy runs per folder pair. The original files are never modified and the scanned images are never re-encoded."
+      ],
+      "ar": [
+        "تضيف الأداة طبقة نص غير مرئية لكل صفحة في ملف PDF ممسوح باستخدام أدقّ نموذج عربي في Tesseract، مع تنظيف للصور مصمّم للكتب المدرسية العربية والصفحات المصوّرة. وتتعرّف تلقائيًا على لغة كل كتاب.",
+        "صُمّمت لتعمل دون تدخّل: مخرجات آمنة عند الأعطال، وملف حالة دائم، وإعادة محاولة تلقائية، وسجلّ دوّار، وقفل يمنع تشغيل نسختين على المجلدين نفسيهما. ولا تعدّل الملفات الأصلية أبدًا ولا تعيد ضغط الصور الممسوحة."
+      ]
+    },
+    "features": {
+      "en": [
+        "Arabic stored in correct right-to-left order, so text can be searched and copied",
+        "Automatic detection of new, changed or damaged files",
+        "Command-line mode and a simple Windows window",
+        "One-click installer and verification script"
+      ],
+      "ar": [
+        "حفظ النص العربي بالترتيب الصحيح من اليمين لليسار ليمكن البحث فيه ونسخه",
+        "اكتشاف تلقائي للملفات الجديدة أو المعدّلة أو التالفة",
+        "وضع سطر أوامر ونافذة Windows بسيطة",
+        "مثبّت بنقرة واحدة وسكربت للتحقق من التثبيت"
+      ]
+    },
+    "category": ["tools"],
+    "tags": ["Python", "OCRmyPDF", "Tesseract", "Windows"],
+    "year": 2026,
+    "featured": false,
+    "published": true,
+    "order": 4,
+    "repo": "https://github.com/MuhammadSaeed0/PDF_OCR",
+    "demo": null,
+    "accent": "#7a5a2f",
+    "images": []
+  },
+  {
+    "slug": "noxe",
+    "title": { "en": "Noxe", "ar": "Noxe" },
+    "summary": {
+      "en": "An early Angular project for browsing trending movies, TV shows and people, with sign-up, sign-in and protected routes.",
+      "ar": "مشروع Angular مبكّر لتصفّح الأفلام والمسلسلات والأشخاص الأكثر رواجًا، مع إنشاء حساب وتسجيل دخول ومسارات محمية."
+    },
+    "description": {
+      "en": [
+        "One of my first Angular applications. It reads trending titles and movie details from The Movie Database API, and uses an authentication service with a route guard so that only signed-in users reach the main pages."
+      ],
+      "ar": [
+        "من أوائل تطبيقاتي بـ Angular. يقرأ العناوين الرائجة وتفاصيل الأفلام من واجهة The Movie Database، ويستخدم خدمة مصادقة مع حارس للمسارات حتى لا يصل إلى الصفحات الرئيسية إلا المستخدم المسجّل."
+      ]
+    },
+    "features": {
+      "en": ["Movies, TV and people pages", "Sign-up and sign-in forms", "Route guard for protected pages"],
+      "ar": ["صفحات للأفلام والمسلسلات والأشخاص", "نماذج إنشاء حساب وتسجيل دخول", "حارس مسارات للصفحات المحمية"]
+    },
+    "category": ["frontend"],
+    "tags": ["Angular 14", "TypeScript", "RxJS", "REST API"],
+    "year": 2022,
+    "featured": false,
+    "published": true,
+    "order": 5,
+    "repo": "https://github.com/MuhammadSaeed0/Noxe",
+    "demo": null,
+    "accent": "#6b4c8a",
+    "images": []
+  }
+]

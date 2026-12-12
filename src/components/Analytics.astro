@@ -1,0 +1,50 @@
+---
+/**
+ * Analytics loader. Renders nothing unless a provider AND its id are configured
+ * at build time (see src/lib/site.ts and docs/ANALYTICS.md), so the site works
+ * exactly the same with analytics disabled.
+ *
+ * Section views and outbound clicks are sent as custom events through a tiny
+ * provider-neutral helper: window.portfolioTrack(name, data).
+ */
+import { analytics, analyticsEnabled } from '../lib/site';
+const p = analytics.provider;
+---
+{analyticsEnabled && p === 'umami' && (
+  <script
+    is:inline
+    defer
+    src={analytics.umami.src}
+    data-website-id={analytics.umami.websiteId}
+    data-do-not-track="true"
+    data-exclude-search="true"
+  />
+)}
+{analyticsEnabled && p === 'plausible' && (
+  <script is:inline defer src={analytics.plausible.src} data-domain={analytics.plausible.domain} />
+)}
+{analyticsEnabled && p === 'ga4' && (
+  <>
+    <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${analytics.ga4.id}`} />
+    <script is:inline define:vars={{ id: analytics.ga4.id }}>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag('js', new Date());
+      // Consent defaults to denied: no cookies until you add a consent banner
+      // that calls gtag('consent', 'update', { analytics_storage: 'granted' }).
+      gtag('consent', 'default', { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+      gtag('config', id, { anonymize_ip: true });
+    </script>
+  </>
+)}
+{analyticsEnabled && (
+  <script is:inline define:vars={{ provider: p }}>
+    window.portfolioTrack = function (name, data) {
+      try {
+        if (provider === 'umami' && window.umami) window.umami.track(name, data);
+        else if (provider === 'plausible' && window.plausible) window.plausible(name, { props: data });
+        else if (provider === 'ga4' && window.gtag) window.gtag('event', name, data);
+      } catch (e) { /* analytics must never break the page */ }
+    };
+  </script>
+)}

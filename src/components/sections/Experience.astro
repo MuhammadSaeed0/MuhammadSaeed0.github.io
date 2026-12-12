@@ -1,0 +1,141 @@
+---
+import { getExperience } from '../../lib/content';
+import { bidi, formatNumber, useTranslations } from '../../i18n/ui';
+import type { Experience, Locale } from '../../content/types';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+const items = await getExperience();
+
+function period(e: Experience): string {
+  const fmt = (v: string) => {
+    const [y, m] = v.split('-').map(Number);
+    if (!m) return formatNumber(y, locale).replace(/[٬,]/g, '');
+    return new Intl.DateTimeFormat(locale === 'ar' ? 'ar-EG' : 'en-US', { year: 'numeric', month: 'short' }).format(
+      new Date(y, m - 1, 1),
+    );
+  };
+  if (!e.start) return e.periodNote?.[locale] ?? '';
+  return `${fmt(e.start)} – ${e.end ? fmt(e.end) : t('experience.present')}`;
+}
+---
+<section class="section" id="experience" data-section="experience" aria-labelledby="experience-title">
+  <div class="container">
+    <header class="section-head">
+      <p class="kicker" data-reveal>{t('experience.kicker')}</p>
+      <h2 class="display" id="experience-title" data-reveal>{t('experience.title')}</h2>
+    </header>
+    <ol class="timeline">
+      {items.map((e, i) => (
+        <li class="entry" data-reveal style={`--reveal-i:${i}`}>
+          <div class="when mono">{period(e)}</div>
+          <div class="what">
+            <h3>
+              <span set:html={bidi(e.role[locale], locale)} />
+              <span class="org" set:html={bidi(e.organization[locale], locale)} />
+            </h3>
+            <p class="summary" set:html={bidi(e.summary[locale], locale)} />
+            {e.highlights[locale].length > 0 && (
+              <ul class="points">
+                {e.highlights[locale].map((h) => <li set:html={bidi(h, locale)} />)}
+              </ul>
+            )}
+            <ul class="tag-list">
+              {e.tags.map((tag) => <li class="tag">{tag}</li>)}
+            </ul>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .timeline {
+    list-style: none;
+    display: grid;
+  }
+
+  .entry {
+    display: grid;
+    grid-template-columns: 12rem minmax(0, 1fr);
+    gap: var(--space-l) var(--space-xl);
+    padding-block: var(--space-xl);
+    border-top: 1px solid var(--line);
+  }
+
+  .entry:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .when {
+    font-size: 0.88rem;
+    color: var(--muted);
+    padding-top: 0.3rem;
+  }
+
+  :lang(ar) .when {
+    font-family: var(--font-arabic);
+  }
+
+  .what {
+    display: grid;
+    gap: var(--space-s);
+    max-width: 48rem;
+  }
+
+  h3 {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.2rem 0.75rem;
+    font-size: var(--step-2);
+    font-weight: 600;
+  }
+
+  .org {
+    font-size: var(--step-0);
+    font-weight: 500;
+    color: var(--accent-text);
+  }
+
+  .summary {
+    color: var(--ink-2);
+  }
+
+  .points {
+    display: grid;
+    gap: 0.55rem;
+    list-style: none;
+    color: var(--ink-2);
+  }
+
+  .points li {
+    position: relative;
+    padding-inline-start: 1.25rem;
+  }
+
+  .points li::before {
+    content: '';
+    position: absolute;
+    inset-inline-start: 0;
+    top: 0.75em;
+    width: 0.55rem;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  .tag-list {
+    margin-top: var(--space-xs);
+  }
+
+  @media (max-width: 720px) {
+    .entry {
+      grid-template-columns: 1fr;
+      gap: var(--space-xs);
+    }
+  }
+</style>

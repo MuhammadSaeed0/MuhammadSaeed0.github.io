@@ -1,0 +1,109 @@
+---
+import { getProfile } from '../../lib/content';
+import { bidi, useTranslations } from '../../i18n/ui';
+import type { Locale } from '../../content/types';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+const profile = await getProfile();
+---
+<section class="section" id="about" data-section="about" aria-labelledby="about-title">
+  <div class="container about-grid">
+    <header class="section-head about-head">
+      <p class="kicker" data-reveal>{t('about.kicker')}</p>
+      <h2 class="display" id="about-title" data-reveal>{t('about.title')}</h2>
+    </header>
+    <div class="about-body">
+      {profile.about[locale].map((p, i) => (
+        <p data-reveal style={`--reveal-i:${i}`} class={i === 0 ? 'first' : undefined} set:html={bidi(p, locale)} />
+      ))}
+    </div>
+    <dl class="facts">
+      {profile.highlights.map((h, i) => (
+        <div class="fact" data-reveal style={`--reveal-i:${i}`}>
+          <dt set:html={bidi(h.label[locale], locale)} />
+          <dd class="display">{h.value[locale]}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+</section>
+
+<style>
+  .about-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: var(--space-xl) clamp(2rem, 1rem + 4vw, 5rem);
+  }
+
+  .about-head {
+    margin: 0;
+    align-content: start;
+  }
+
+  .about-body {
+    display: grid;
+    gap: var(--space-m);
+    color: var(--ink-2);
+    max-width: 62ch;
+  }
+
+  .about-body .first {
+    font-size: var(--step-1);
+    color: var(--ink);
+    line-height: 1.55;
+  }
+
+  .facts {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin: var(--space-l) 0 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .fact {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 0.35rem;
+    padding: var(--space-l) var(--space-l) 0 0;
+  }
+
+  .fact + .fact {
+    border-inline-start: 1px solid var(--line);
+    padding-inline-start: var(--space-l);
+  }
+
+  .fact dd {
+    margin: 0;
+    font-size: var(--step-3);
+    line-height: 1;
+  }
+
+  .fact dt {
+    color: var(--muted);
+    font-size: 0.95rem;
+    max-width: 22ch;
+  }
+
+  @media (max-width: 860px) {
+    .about-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .facts {
+      grid-template-columns: 1fr;
+    }
+
+    .fact,
+    .fact + .fact {
+      border-inline-start: 0;
+      padding-inline: 0;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: var(--space-l);
+    }
+  }
+</style>

@@ -1,0 +1,134 @@
+---
+import '@fontsource-variable/fraunces/opsz.css';
+import '@fontsource/ibm-plex-sans/400.css';
+import '@fontsource/ibm-plex-sans/500.css';
+import '@fontsource/ibm-plex-sans/600.css';
+import '@fontsource/ibm-plex-sans-arabic/400.css';
+import '@fontsource/ibm-plex-sans-arabic/500.css';
+import '@fontsource/ibm-plex-sans-arabic/700.css';
+import '@fontsource/ibm-plex-mono/400.css';
+import '@fontsource/ibm-plex-mono/500.css';
+import '../styles/global.css';
+
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Analytics from '../components/Analytics.astro';
+import { getProfile } from '../lib/content';
+import { localeMeta, locales, localeUrl, url, useTranslations } from '../i18n/ui';
+import type { Locale } from '../content/types';
+
+interface Props {
+  locale: Locale;
+  /** Path inside the locale, e.g. "" or "projects/devpath/". */
+  path?: string;
+  title?: string;
+  description?: string;
+  /** Absolute or site-relative image URL for social previews. */
+  image?: string;
+  imageAlt?: string;
+  type?: 'website' | 'article' | 'profile';
+  noindex?: boolean;
+}
+
+const {
+  locale,
+  path = '',
+  title,
+  description,
+  image,
+  imageAlt,
+  type = 'website',
+  noindex = false,
+} = Astro.props;
+
+const t = useTranslations(locale);
+const profile = await getProfile();
+const { dir, ogLocale } = localeMeta[locale];
+const other: Locale = locale === 'en' ? 'ar' : 'en';
+
+const pageTitle = (title ? `${title} · ${profile.name[locale]}` : t('meta.title')).replace(/‎/g, '');
+const pageDescription = (description ?? t('meta.description')).replace(/‎/g, '');
+const site = Astro.site!;
+const canonical = new URL(localeUrl(locale, path), site).href;
+const ogImage = new URL(image ?? url(`og/og-${locale}.png`), site).href;
+const alternates = locales.map((l) => ({ l, href: new URL(localeUrl(l, path), site).href }));
+const sameAs = profile.socials.filter((s) => s.visible && s.url.startsWith('http')).map((s) => s.url);
+
+const personLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: profile.name[locale],
+  alternateName: profile.name[other],
+  jobTitle: profile.title[locale].replace(/‎/g, ''),
+  url: new URL(localeUrl(locale), site).href,
+  sameAs,
+  knowsLanguage: ['ar', 'en'],
+};
+---
+<!doctype html>
+<html lang={locale} dir={dir} data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDescription} />
+    <meta name="author" content={profile.name[locale]} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={canonical} />
+    {alternates.map(({ l, href }) => <link rel="alternate" hreflang={l} href={href} />)}
+    <link rel="alternate" hreflang="x-default" href={alternates[0].href} />
+
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content={profile.name[locale]} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDescription} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={ogLocale} />
+    <meta property="og:locale:alternate" content={localeMeta[other].ogLocale} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:alt" content={imageAlt ?? pageTitle} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={pageDescription} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <link rel="icon" href={url('favicon.svg')} type="image/svg+xml" />
+    <link rel="icon" href={url('favicon-32.png')} sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href={url('apple-touch-icon.png')} />
+    <link rel="manifest" href={url('site.webmanifest')} />
+    <link rel="sitemap" href={url('sitemap-index.xml')} />
+    <meta name="theme-color" content="#f5f2ec" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#111315" media="(prefers-color-scheme: dark)" />
+    <meta name="generator" content={Astro.generator} />
+
+    <script type="application/ld+json" set:html={JSON.stringify(personLd)} />
+
+    <!-- Apply the saved or system theme before first paint (no flash). -->
+    <script is:inline>
+      (function () {
+        var d = document.documentElement;
+        d.classList.add('js');
+        var t = null;
+        try { t = localStorage.getItem('theme'); } catch (e) {}
+        if (t !== 'light' && t !== 'dark') {
+          t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        d.setAttribute('data-theme', t);
+      })();
+    </script>
+    <Analytics />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{t('skip')}</a>
+    <Header locale={locale} path={path} />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer locale={locale} />
+
+    <script>
+      import { initSite } from '../scripts/site';
+      initSite();
+    </script>
+  </body>
+</html>
