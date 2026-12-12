@@ -16,11 +16,11 @@ const rows = groups.slice(0, 4).map((g) => ({ area: g.title[locale], stack: g.sk
 <section class="hero" id="top" data-section="top">
   <div class="container hero-grid">
     <div class="hero-text">
-      <p class="kicker" data-reveal>{t('hero.eyebrow')}</p>
-      <h1 class="display hero-name" data-reveal style="--reveal-i:1">{profile.name[locale]}</h1>
-      <p class="hero-title" data-reveal style="--reveal-i:2" set:html={bidi(profile.title[locale], locale)} />
-      <p class="lede" data-reveal style="--reveal-i:3" set:html={bidi(profile.tagline[locale], locale)} />
-      <div class="hero-cta" data-reveal style="--reveal-i:4">
+      <p class="kicker">{t('hero.eyebrow')}</p>
+      <h1 class="display hero-name">{profile.name[locale]}</h1>
+      <p class="hero-title" set:html={bidi(profile.title[locale], locale)} />
+      <p class="lede" set:html={bidi(profile.tagline[locale], locale)} />
+      <div class="hero-cta">
         <a class="btn btn-primary" href="#projects">
           {t('hero.cta.projects')}
           <Icon name="arrow" class="flip-rtl" />
@@ -28,7 +28,7 @@ const rows = groups.slice(0, 4).map((g) => ({ area: g.title[locale], stack: g.sk
         <a class="btn" href="#contact">{t('hero.cta.contact')}</a>
       </div>
       {profile.availability && (
-        <p class="availability" data-reveal style="--reveal-i:5">
+        <p class="availability">
           <span class="dot" aria-hidden="true"></span>
           <span set:html={bidi(profile.availability[locale], locale)} />
         </p>

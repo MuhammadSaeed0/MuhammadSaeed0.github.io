@@ -251,6 +251,8 @@ code,
 
 bdi[dir='ltr'] {
   unicode-bidi: isolate;
+  /* Keep short technical terms ("SQL Server") on one line inside Arabic text. */
+  white-space: nowrap;
 }
 
 /* ------------------------------------------------------------------

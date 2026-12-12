@@ -9,6 +9,11 @@ import '@fontsource/ibm-plex-sans-arabic/700.css';
 import '@fontsource/ibm-plex-mono/400.css';
 import '@fontsource/ibm-plex-mono/500.css';
 import '../styles/global.css';
+// Fonts used above the fold, preloaded so the first paint uses them.
+import frauncesLatin from '@fontsource-variable/fraunces/files/fraunces-latin-opsz-normal.woff2?url';
+import plexLatin400 from '@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-400-normal.woff2?url';
+import plexArabic400 from '@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-400-normal.woff2?url';
+import plexArabic700 from '@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-700-normal.woff2?url';
 
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
@@ -54,6 +59,8 @@ const ogImage = new URL(image ?? url(`og/og-${locale}.png`), site).href;
 const alternates = locales.map((l) => ({ l, href: new URL(localeUrl(l, path), site).href }));
 const sameAs = profile.socials.filter((s) => s.visible && s.url.startsWith('http')).map((s) => s.url);
 
+const preloadFonts = locale === 'ar' ? [plexArabic700, plexArabic400] : [frauncesLatin, plexLatin400];
+
 const personLd = {
   '@context': 'https://schema.org',
   '@type': 'Person',
@@ -71,6 +78,7 @@ const personLd = {
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
+    {preloadFonts.map((href) => <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />)}
     <meta name="description" content={pageDescription} />
     <meta name="author" content={profile.name[locale]} />
     {noindex && <meta name="robots" content="noindex" />}
